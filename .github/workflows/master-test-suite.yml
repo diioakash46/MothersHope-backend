@@ -1,0 +1,62 @@
+name: Run All 1,600 Node.js Checks & Export Excel
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  master-e2e-suite:
+    name: Run All 1,600 Node.js Checks & Export Excel summary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout Shared Backend (MothersHope-backend)
+        if: hashFiles('backend/server.js') == ''
+        uses: actions/checkout@v4
+        with:
+          repository: diioakash46/MothersHope-backend
+          path: _backend_repo
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Backend Dependencies
+        run: |
+          if [ -d "backend" ]; then
+            cd backend && npm install
+          else
+            cp -r _backend_repo/backend ./backend
+            cd backend && npm install
+          fi
+
+      - name: Install Testing Dependencies (Selenium + ExcelJS)
+        working-directory: testing
+        run: npm install
+
+      - name: Start Backend & Execute 1,600-Case Master Suite
+        working-directory: testing
+        env:
+          BASE_URL: http://localhost:3000
+        run: |
+          node ../backend/server.js &
+          SERVER_PID=$!
+          sleep 3
+          npm run test:master
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Upload Master Excel & Test Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mothers-hope-master-test-report
+          path: |
+            testing/test-cases/Complete_Software_Testing_Suite.xlsx
+            testing/reports/

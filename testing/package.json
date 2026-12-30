@@ -4,6 +4,7 @@
   "description": "Isolated QA, Security, and Performance Testing Framework for Mother's Hope",
   "private": true,
   "scripts": {
+    "test:master": "node run-master-suite.js",
     "test:web": "npx playwright test --config=website/config/playwright.config.js",
     "test:security": "node security/scanners/run-security-audit.js",
     "test:perf": "node performance/scripts/run-perf.js",
@@ -13,6 +14,8 @@
     "@playwright/test": "^1.49.0"
   },
   "dependencies": {
+    "exceljs": "^4.4.0",
+    "selenium-webdriver": "^4.27.0",
     "ws": "^8.14.2"
   }
 }
