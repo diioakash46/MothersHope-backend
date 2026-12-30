@@ -1,0 +1,5 @@
+<testsuite name="Performance" tests="3">
+  <testcase classname="Performance" name="baseline (5 VUs)"></testcase>
+  <testcase classname="Performance" name="moderate (15 VUs)"></testcase>
+  <testcase classname="Performance" name="controlled_spike (30 VUs)"></testcase>
+</testsuite>

@@ -1,0 +1,18 @@
+{
+  "name": "mothershope-testing-framework",
+  "version": "1.0.0",
+  "description": "Isolated QA, Security, and Performance Testing Framework for Mother's Hope",
+  "private": true,
+  "scripts": {
+    "test:web": "npx playwright test --config=website/config/playwright.config.js",
+    "test:security": "node security/scanners/run-security-audit.js",
+    "test:perf": "node performance/scripts/run-perf.js",
+    "test:mobile:syntax": "node --check mobile/pages/LoginPage.js && node --check mobile/pages/SignUpPage.js && node --check mobile/pages/MainEmergencyPage.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  },
+  "dependencies": {
+    "ws": "^8.14.2"
+  }
+}

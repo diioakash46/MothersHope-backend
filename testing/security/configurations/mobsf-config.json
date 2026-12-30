@@ -1,0 +1,11 @@
+{
+  "target_apk": "../../app/build/outputs/apk/debug/app-debug.apk",
+  "scan_type": "apk",
+  "checks": [
+    "manifest_exported_components",
+    "cleartext_traffic_flag",
+    "hardcoded_secrets",
+    "permissions_least_privilege",
+    "webview_js_interface"
+  ]
+}

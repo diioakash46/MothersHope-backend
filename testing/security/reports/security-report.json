@@ -1,0 +1,57 @@
+{
+  "total": 6,
+  "passed": 3,
+  "failed": 3,
+  "blocked": 0,
+  "durationMs": 3319,
+  "results": [
+    {
+      "id": "SEC-HDR-001",
+      "name": "OWASP Secure HTTP Headers",
+      "status": "FAILED",
+      "severity": "Medium",
+      "evidence": "Missing headers: x-content-type-options, x-frame-options, content-security-policy",
+      "recommendation": "Add helmet() middleware in Express to enforce CSP, X-Frame-Options, and X-Content-Type-Options."
+    },
+    {
+      "id": "SEC-CORS-001",
+      "name": "CORS Origin Restriction",
+      "status": "FAILED",
+      "severity": "Medium",
+      "evidence": "Access-Control-Allow-Origin: *",
+      "recommendation": "Restrict CORS origin to trusted web domains in production."
+    },
+    {
+      "id": "SEC-AUTH-001",
+      "name": "Forged Bearer Token Rejection",
+      "status": "PASSED",
+      "severity": "Critical",
+      "evidence": "GET /api/v1/auth/me returned HTTP 401",
+      "recommendation": "Ensure protected endpoints reject invalid Bearer tokens with 401."
+    },
+    {
+      "id": "SEC-INJ-001",
+      "name": "SQLi Probe on Login Email",
+      "status": "PASSED",
+      "severity": "Critical",
+      "evidence": "POST /api/v1/auth/login SQLi probe returned HTTP 401",
+      "recommendation": "Keep parameterized queries and strict email normalization."
+    },
+    {
+      "id": "SEC-MOB-001",
+      "name": "Android Cleartext Traffic Flag",
+      "status": "FAILED",
+      "severity": "Medium",
+      "evidence": "usesCleartextTraffic=\"true\" found in AndroidManifest.xml (dev setting)",
+      "recommendation": "Set usesCleartextTraffic=\"false\" and use HTTPS/WSS before production release."
+    },
+    {
+      "id": "SEC-DEP-001",
+      "name": "Backend npm Dependency Audit",
+      "status": "PASSED",
+      "severity": "High",
+      "evidence": "Vulnerabilities: {\"info\":0,\"low\":0,\"moderate\":0,\"high\":0,\"critical\":0,\"total\":0}",
+      "recommendation": "Run npm audit fix for any high/critical advisories."
+    }
+  ]
+}

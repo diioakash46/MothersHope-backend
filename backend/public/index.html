@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mother's Hope — Emergency Safety &amp; Responder Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-mint"></div>
+    <div class="orb orb-red"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M12 8v4m0 4h.01"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Mother's Hope</h1>
+        <p class="subtitle">Emergency Safety &amp; Community Responder Network</p>
+      </div>
+    </div>
+
+    <div class="topbar-status">
+      <div class="pill" id="safetyScorePill">
+        <span class="dot dot-mint"></span>
+        <span>Safety Score: <strong id="safetyScoreVal">85</strong> · Standard Verified</span>
+      </div>
+      <div class="pill" id="backendStatusPill">
+        <span class="dot dot-warn" id="backendDot"></span>
+        <span id="backendStatusText">Connecting…</span>
+      </div>
+      <div class="pill" id="wsStatusPill">
+        <span class="dot dot-warn" id="wsDot"></span>
+        <span id="wsStatusText">WebSocket…</span>
+      </div>
+      <button type="button" class="pill pill-btn" id="authTriggerBtn">
+        <span class="dot dot-mint" id="authDot"></span>
+        <span id="authBtnText">Login / Sign Up</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <!-- Left Column: Hold-to-SOS + Emergency Details -->
+    <section class="card sos-card animate-in" style="--delay: 0.05s">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Instant Dispatch</span>
+          <h2>Emergency SOS</h2>
+        </div>
+        <span class="status-chip safe" id="userSafetyChip">You are safe</span>
+      </div>
+
+      <div class="sos-stage">
+        <div class="radar-ring ring-1"></div>
+        <div class="radar-ring ring-2"></div>
+        <button
+          type="button"
+          id="sosHoldBtn"
+          class="sos-btn"
+          aria-label="Hold for 3 seconds to activate emergency alert"
+        >
+          <svg class="progress-ring" viewBox="0 0 180 180">
+            <circle class="progress-track" cx="90" cy="90" r="82" />
+            <circle class="progress-fill" id="sosProgressCircle" cx="90" cy="90" r="82" />
+          </svg>
+          <span class="sos-inner">
+            <span class="sos-label" id="sosLabel">EMERGENCY</span>
+            <span class="sos-hint" id="sosHint">Hold for 3s to activate</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="type-grid" id="emergencyTypeGrid" role="radiogroup" aria-label="Emergency Type">
+        <button type="button" class="type-chip active" data-type="MEDICAL">Medical</button>
+        <button type="button" class="type-chip" data-type="ASSAULT">Assault</button>
+        <button type="button" class="type-chip" data-type="HARASSMENT">Harassment</button>
+        <button type="button" class="type-chip" data-type="ACCIDENT">Accident</button>
+        <button type="button" class="type-chip" data-type="FIRE">Fire</button>
+        <button type="button" class="type-chip" data-type="THEFT">Theft</button>
+        <button type="button" class="type-chip" data-type="OTHER">Other</button>
+      </div>
+
+      <form id="sosDetailsForm" class="sos-form">
+        <div class="form-row">
+          <label>
+            Severity
+            <select id="severity">
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH" selected>HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+            </select>
+          </label>
+          <label>
+            Coordinates
+            <button type="button" class="btn-ghost" id="locateMeBtn">Use My GPS</button>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>
+            Latitude
+            <input id="latitude" type="number" step="any" placeholder="Detecting GPS…" required />
+          </label>
+          <label>
+            Longitude
+            <input id="longitude" type="number" step="any" placeholder="Detecting GPS…" required />
+          </label>
+        </div>
+        <div class="gps-status" id="gpsStatusText">Requesting high-accuracy GPS… (or click map to pin)</div>
+
+        <label>
+          Situation Notes (Optional)
+          <textarea id="description" rows="2" placeholder="Describe surroundings, landmarks, or immediate need…"></textarea>
+        </label>
+
+        <button type="submit" class="btn-primary-red">Send Alert Immediately</button>
+      </form>
+    </section>
+
+    <!-- Middle Column: Live OpenStreetMap + App Modules -->
+    <section class="middle-col">
+      <div class="card map-card animate-in" style="--delay: 0.12s">
+        <div class="card-head">
+          <div>
+            <span class="eyebrow">Live Geospatial Feed</span>
+            <h2>Incident &amp; Responder Map</h2>
+          </div>
+          <button type="button" class="btn-mint-outline" id="centerMapBtn">Center Map</button>
+        </div>
+        <div id="map" class="map-box">
+          <div class="map-fallback" id="mapFallback">Loading OpenStreetMap…</div>
+        </div>
+      </div>
+
+      <div class="feature-strip animate-in" style="--delay: 0.18s">
+        <div class="mini-card">
+          <div class="mini-icon mint">BLE</div>
+          <div>
+            <h3>Offline BLE Mesh</h3>
+            <p>10-hop relay ready on Android devices</p>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-icon blue">ETA</div>
+          <div>
+            <h3>Police Dispatch</h3>
+            <p>Estimated response: <strong id="policeEtaVal">8 min</strong></p>
+          </div>
+        </div>
+        <div class="mini-card clickable" id="aiTipsBtn">
+          <div class="mini-icon warn">AI</div>
+          <div>
+            <h3>Safety Assistant</h3>
+            <p>Click for quick emergency guidance</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Live Emergency Feed -->
+    <section class="card feed-card animate-in" style="--delay: 0.24s">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Shared App &amp; Web Stream</span>
+          <h2>Active Alerts <span class="count-badge" id="alertsCount">0</span></h2>
+        </div>
+        <button type="button" class="btn-mint-outline" id="refreshAlertsBtn">Refresh</button>
+      </div>
+
+      <div id="alertsList" class="alerts-list">
+        <div class="empty-state">Loading live alerts…</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AI Safety Assistant Modal -->
+  <div class="modal-backdrop hidden" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Mother's Hope AI</span>
+          <h2 id="aiModalTitle">Emergency Safety Guidance</h2>
+        </div>
+        <button type="button" class="btn-ghost" id="closeAiModal">Close</button>
+      </div>
+      <ul class="guidance-list">
+        <li><strong>Stay Visible:</strong> Move toward a well-lit public area or verified responder zone if safe.</li>
+        <li><strong>Keep App Active:</strong> Both Android BLE Mesh and this web portal share live coordinates.</li>
+        <li><strong>Direct Police:</strong> Dial <strong>112</strong> (National Emergency) or <strong>100</strong> for immediate dispatch.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Auth Modal (Shared Login & Sign Up) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Shared App &amp; Web Account</span>
+          <h2 id="authModalTitle">Sign In to Mother's Hope</h2>
+        </div>
+        <button type="button" class="btn-ghost" id="closeAuthModal" style="width:auto;margin:0;">Close</button>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-tab="login">Login</button>
+        <button type="button" class="auth-tab" data-tab="signup">Sign Up</button>
+      </div>
+
+      <form id="loginForm" class="sos-form">
+        <label>Email <input id="loginEmail" type="email" required placeholder="you@example.com" /></label>
+        <label>Password <input id="loginPassword" type="password" required placeholder="Enter password" /></label>
+        <button type="submit" class="btn-mint-solid">Login</button>
+      </form>
+
+      <form id="signupForm" class="sos-form hidden">
+        <label>Full Name <input id="signupName" type="text" required placeholder="Your full name" /></label>
+        <label>Email <input id="signupEmail" type="email" required placeholder="you@example.com" /></label>
+        <label>Phone Number <input id="signupPhone" type="tel" required placeholder="+91 98765 43210" /></label>
+        <label>Password <input id="signupPassword" type="password" required placeholder="Create password" /></label>
+        <button type="submit" class="btn-mint-solid">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "target": "http://localhost:3000",
+  "assumptions": "Controlled local benchmark using simulated virtual users (not real registered accounts).",
+  "profiles": [
+    { "name": "baseline", "virtualUsers": 5, "requestsPerVU": 10 },
+    { "name": "moderate", "virtualUsers": 15, "requestsPerVU": 10 },
+    { "name": "controlled_spike", "virtualUsers": 30, "requestsPerVU": 10 }
+  ],
+  "thresholds": {
+    "p95LatencyMs": 300,
+    "maxErrorRatePct": 1.0
+  }
+}

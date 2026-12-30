@@ -1,0 +1,19 @@
+{
+  "defaultCoordinates": {
+    "latitude": 13.0827,
+    "longitude": 80.2707,
+    "accuracy": 12
+  },
+  "emergencyTypes": ["MEDICAL", "ASSAULT", "HARASSMENT", "ACCIDENT", "FIRE", "THEFT", "OTHER"],
+  "severities": ["CRITICAL", "HIGH", "MEDIUM"],
+  "testUsers": {
+    "victim": {
+      "name": "QA Victim User",
+      "phone": "9000000001"
+    },
+    "responder": {
+      "name": "QA Responder User",
+      "phone": "9000000002"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<testsuite name="SecurityAudit" tests="6" failures="3">
+  <testcase classname="SecurityAudit" name="SEC-HDR-001: OWASP Secure HTTP Headers"><failure message="Missing headers: x-content-type-options, x-frame-options, content-security-policy"/></testcase>
+  <testcase classname="SecurityAudit" name="SEC-CORS-001: CORS Origin Restriction"><failure message="Access-Control-Allow-Origin: *"/></testcase>
+  <testcase classname="SecurityAudit" name="SEC-AUTH-001: Forged Bearer Token Rejection"></testcase>
+  <testcase classname="SecurityAudit" name="SEC-INJ-001: SQLi Probe on Login Email"></testcase>
+  <testcase classname="SecurityAudit" name="SEC-MOB-001: Android Cleartext Traffic Flag"><failure message="usesCleartextTraffic="true" found in AndroidManifest.xml (dev setting)"/></testcase>
+  <testcase classname="SecurityAudit" name="SEC-DEP-001: Backend npm Dependency Audit"></testcase>
+</testsuite>

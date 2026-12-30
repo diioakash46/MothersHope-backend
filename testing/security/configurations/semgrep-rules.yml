@@ -1,0 +1,18 @@
+rules:
+  - id: mothershope-cleartext-traffic-android
+    pattern: 'android:usesCleartextTraffic="true"'
+    message: "Cleartext HTTP traffic is enabled for local development; disable before production release."
+    languages: [generic]
+    severity: WARNING
+
+  - id: mothershope-hardcoded-jwt-or-secret
+    pattern-regex: '(?i)(api_key|secret|password)\s*[:=]\s*["\x27][A-Za-z0-9_\-]{12,}["\x27]'
+    message: "Potential hardcoded secret or credential detected."
+    languages: [javascript, java, kotlin]
+    severity: ERROR
+
+  - id: mothershope-express-cors-wildcard
+    pattern: app.use(cors())
+    message: "Permissive CORS configuration; restrict origins in production."
+    languages: [javascript]
+    severity: WARNING

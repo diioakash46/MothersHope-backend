@@ -1,0 +1,4 @@
+Profile,VirtualUsers,TotalRequests,Errors,ErrorRatePct,DurationMs,ThroughputRPS,P50Ms,P95Ms,P99Ms
+baseline,5,100,0,0,69,1449.28,1.81,7.61,14.78
+moderate,15,300,0,0,85,3529.41,3.99,5.55,7.15
+controlled_spike,30,600,0,0,145,4137.93,6.27,14.27,19.74

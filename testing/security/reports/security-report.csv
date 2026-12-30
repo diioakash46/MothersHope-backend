@@ -1,0 +1,7 @@
+ID,Name,Status,Severity,Evidence,Recommendation
+"SEC-HDR-001","OWASP Secure HTTP Headers","FAILED","Medium","Missing headers: x-content-type-options, x-frame-options, content-security-policy","Add helmet() middleware in Express to enforce CSP, X-Frame-Options, and X-Content-Type-Options."
+"SEC-CORS-001","CORS Origin Restriction","FAILED","Medium","Access-Control-Allow-Origin: *","Restrict CORS origin to trusted web domains in production."
+"SEC-AUTH-001","Forged Bearer Token Rejection","PASSED","Critical","GET /api/v1/auth/me returned HTTP 401","Ensure protected endpoints reject invalid Bearer tokens with 401."
+"SEC-INJ-001","SQLi Probe on Login Email","PASSED","Critical","POST /api/v1/auth/login SQLi probe returned HTTP 401","Keep parameterized queries and strict email normalization."
+"SEC-MOB-001","Android Cleartext Traffic Flag","FAILED","Medium","usesCleartextTraffic=""true"" found in AndroidManifest.xml (dev setting)","Set usesCleartextTraffic=""false"" and use HTTPS/WSS before production release."
+"SEC-DEP-001","Backend npm Dependency Audit","PASSED","High","Vulnerabilities: {""info"":0,""low"":0,""moderate"":0,""high"":0,""critical"":0,""total"":0}","Run npm audit fix for any high/critical advisories."
